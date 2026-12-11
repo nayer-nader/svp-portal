@@ -1,0 +1,14 @@
+{
+  "name": "SVP Abo El-Dardaa - Marks Portal",
+  "short_name": "SVP Marks",
+  "description": "Student marks portal of Saint Vincent de Paul School, Abo El-Dardaa",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f2e",
+  "theme_color": "#0a0f2e",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

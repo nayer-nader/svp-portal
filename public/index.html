@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Nayer Nader was coding here
+     SVP Abo El-Dardaa Marks Portal  |  (c) 2026 Nayer Nader -->
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in - Saint Vincent de Paul School</title>
+<meta name="description" content="Student marks portal of Saint Vincent de Paul School, Abo El-Dardaa, Alexandria.">
+<meta name="robots" content="noindex">
+<meta name="author" content="Nayer Nader">
+<link rel="author" href="humans.txt">
+<meta name="theme-color" content="#0a0f2e">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<main class="login" id="root">
+  <div class="tools">
+    <div id="lang"></div>
+    <button class="btn icon" id="theme" type="button" data-i18n-title="theme">
+      <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+
+  <section class="stage" aria-hidden="false">
+    <svg class="pen" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path class="p1" d="M90 310C70 150 290 40 335 140C375 230 140 250 165 335C190 410 430 385 520 250"/>
+      <path class="p2" d="M110 395C250 440 430 430 545 335"/>
+      <path class="p3" d="M190 105C290 70 400 80 480 130"/>
+    </svg>
+    <div class="brand">
+      <div class="badge"><img src="assets/logo.jpg" alt="Saint Vincent de Paul" width="220"></div>
+      <h1 data-i18n="portal"></h1>
+      <p><span data-i18n="schoolName"></span> &ndash; <span data-i18n="schoolPlace"></span></p>
+    </div>
+  </section>
+
+  <section class="card signin" aria-labelledby="t">
+    <h2 id="t" data-i18n="signInTitle"></h2>
+    <p class="sub" data-i18n="signInSub"></p>
+    <div class="alert" id="alert" role="alert"></div>
+    <form id="form" novalidate autocomplete="on">
+      <div class="field">
+        <label for="u" data-i18n="username"></label>
+        <input id="u" name="username" type="text" dir="ltr" autocomplete="username" autocapitalize="off" spellcheck="false" data-i18n-ph="usernamePh" required>
+      </div>
+      <div class="field">
+        <label for="p" data-i18n="password"></label>
+        <input id="p" name="password" type="password" dir="ltr" autocomplete="current-password" required>
+        <button class="eye" id="eye" type="button" data-i18n="show"></button>
+      </div>
+      <div class="caps" id="caps" data-i18n="capsOn" role="status"></div>
+      <label class="check"><input type="checkbox" id="remember"><span data-i18n="remember"></span></label>
+      <button class="btn primary" id="go" type="submit"><span class="spinner"></span><span id="golbl" data-i18n="signIn"></span></button>
+    </form>
+    <p class="help" data-i18n="help"></p>
+  </section>
+</main>
+<script type="module" src="js/login.js"></script>
+<script type="module" src="js/pwa.js"></script>
+</body>
+</html>

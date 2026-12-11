@@ -1,0 +1,22 @@
+{
+  "name": "svp-portal-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Import tools for the SVP Abo El-Dardaa marks portal",
+  "scripts": {
+    "import": "node import-data.js",
+    "dry-run": "node import-data.js --dry-run",
+    "serve": "node serve.js",
+    "test": "node --test test/parse.test.js",
+    "stamp": "node stamp.js",
+    "stamp:check": "node stamp.js --check"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "firebase-admin": "^12.7.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Nayer Nader"
+}

@@ -1,0 +1,8 @@
+/* TEAM */
+Developer: Nayer Nader
+Role: Design, engineering and code of the SVP Abo El-Dardaa Marks Portal
+Nayer Nader was coding here.
+
+/* SITE */
+School: Saint Vincent de Paul, Abo El-Dardaa, Alexandria
+Standards: HTML5, CSS3, ES modules, Firebase Auth + Firestore, PWA

@@ -1,0 +1,18 @@
+# Nayer Nader was coding here
+# SVP Abo El-Dardaa Marks Portal  |  (c) 2026 Nayer Nader
+name: Checks
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+        working-directory: tools
+      - run: npm test
+        working-directory: tools
+      - run: node stamp.js --check
+        working-directory: tools

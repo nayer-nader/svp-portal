@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Nayer Nader was coding here
+     SVP Abo El-Dardaa Marks Portal  |  (c) 2026 Nayer Nader -->
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My marks - Saint Vincent de Paul School</title>
+<meta name="robots" content="noindex">
+<meta name="author" content="Nayer Nader">
+<link rel="author" href="humans.txt">
+<meta name="theme-color" content="#0a0f2e">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8b64c"/><stop offset=".5" stop-color="#c8414f"/><stop offset="1" stop-color="#6f7dff"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f7dff"/><stop offset="1" stop-color="#c8414f"/></linearGradient>
+  <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7dff" stop-opacity=".35"/><stop offset="1" stop-color="#6f7dff" stop-opacity="0"/></linearGradient>
+</defs></svg>
+
+<header class="topbar"><div class="in">
+  <div class="logo"><img src="assets/logo.jpg" alt="Saint Vincent de Paul" height="36"></div>
+  <div class="name"><b data-i18n="schoolName"></b><span data-i18n="portal"></span></div>
+  <div id="lang"></div>
+  <button class="btn icon" id="theme" type="button" data-i18n-title="theme"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  <button class="btn icon" id="pwbtn" type="button" data-i18n-title="changePw"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg></button>
+  <a class="btn icon" id="rcard" href="report.html" data-i18n-title="reportCard"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></a>
+  <button class="btn txt" id="out" type="button"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="signOut"></span></button>
+</div></header>
+
+<main class="wrap" id="app" aria-live="polite">
+  <div class="skeleton"></div><br><div class="skeleton" style="height:60px"></div>
+</main>
+<dialog id="pwdlg" class="card dlg" aria-labelledby="pwt"><form id="pwform" novalidate>
+  <h2 id="pwt" data-i18n="changePw"></h2><br>
+  <div class="alert" id="pwalert" role="alert"></div>
+  <div class="field"><label for="pw0" data-i18n="currentPw"></label><input id="pw0" type="password" dir="ltr" autocomplete="current-password"></div>
+  <div class="field"><label for="pw1" data-i18n="newPw"></label><input id="pw1" type="password" dir="ltr" autocomplete="new-password"></div>
+  <div class="field"><label for="pw2" data-i18n="confirmPw"></label><input id="pw2" type="password" dir="ltr" autocomplete="new-password"></div>
+  <div class="row"><button class="btn" type="button" id="pwcancel" data-i18n="cancel"></button><button class="btn primary" type="submit" id="pwsave" data-i18n="save"></button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="js/dashboard.js"></script>
+<script type="module" src="js/pwa.js"></script>
+</body>
+</html>
