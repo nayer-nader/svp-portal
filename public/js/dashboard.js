@@ -40,6 +40,24 @@ const prevKey = (pk) => {
 };
 const available = () => M.periodsOf(student);
 
+/* ------------------------------------------------------------------ icons */
+const IC = {
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  book: '<path d="M12 6v14M12 6C10 4.5 7 4 4 4v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/>',
+  tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+};
+const GLYPH = { arabic: "\u0639", maths: "\u03C0", foreignLang1: "Aa", foreignLang2: "Aa", foreignLangHighLevel: "Aa" };
+const ICON = { science: "flask", sStudies: "globe", infoTech: "monitor", art: "palette", profSkills: "tool", religion: "book" };
+const subjIcon = (key) => `<span class="sico" aria-hidden="true">${GLYPH[key] ? `<b>${GLYPH[key]}</b>` : `<svg viewBox="0 0 24 24">${IC[ICON[key]] || IC.book}</svg>`}</span>`;
+const SI = {
+  avg: '<svg class="stic" viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>',
+  best: '<svg class="stic" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+  focus: '<svg class="stic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>',
+};
+
 /* ------------------------------------------------------------------ rendering */
 function render() {
   const keys = available();
@@ -117,10 +135,10 @@ function renderView(swap) {
   $("#view").className = swap ? "fade-swap" : "";
   $("#view").innerHTML = `
   <div class="stats">
-    <div class="card stat"><div class="k">${t("average")}</div><div class="v" data-count="${avg ?? ""}">${avg == null ? "-" : num(avg) + "%"}</div>
+    <div class="card stat">${SI.avg}<div class="k">${t("average")}</div><div class="v" data-count="${avg ?? ""}">${avg == null ? "-" : num(avg) + "%"}</div>
       <div class="s ${delta == null ? "" : delta >= 0 ? "up" : "down"}">${delta == null ? "&nbsp;" : (delta >= 0 ? "+" : "") + num(delta) + "% " + t("vsPrev")}</div></div>
-    <div class="card stat"><div class="k">${t("best")}</div><div class="v" style="font-size:1.3rem">${best ? esc(subjectText(best.s.key, best.s.label)) : "-"}</div><div class="s">${best ? num(best.pct, 0) + "%" : "&nbsp;"}</div></div>
-    <div class="card stat"><div class="k">${t("focus")}</div>${lowOnes.length
+    <div class="card stat">${SI.best}<div class="k">${t("best")}</div><div class="v" style="font-size:1.3rem">${best ? esc(subjectText(best.s.key, best.s.label)) : "-"}</div><div class="s">${best ? num(best.pct, 0) + "%" : "&nbsp;"}</div></div>
+    <div class="card stat">${SI.focus}<div class="k">${t("focus")}</div>${lowOnes.length
       ? `<div class="v down" style="font-size:1.3rem">${esc(subjectText(worst.s.key, worst.s.label))}</div><div class="s">${num(worst.pct, 0)}%</div>`
       : `<div class="v up" style="font-size:1.1rem">&#10003;</div><div class="s">${t("allGood", { n: ATTENTION_BELOW })}</div>`}</div>
     ${fourth}
@@ -156,7 +174,7 @@ function cardHTML({ s, m, pct }, prevRow, idx = 0) {
   const chips = current.startsWith("month") ? [] : flatten(f).filter(([k, v]) => !skip.has(k) && v != null)
     .map(([k, v]) => [k === "score" && current === "term2" ? "score_year" : k, v]);
   return `<article class="card subj" style="--c:var(${c});--i:${idx}">
-    <div class="top"><h3>${esc(subjectText(s.key, s.label))}</h3>${pill ? `<span class="pill">${esc(pill)}</span>` : ""}</div>
+    <div class="top"><div class="tl">${subjIcon(s.key)}<h3>${esc(subjectText(s.key, s.label))}</h3></div>${pill ? `<span class="pill">${esc(pill)}</span>` : ""}</div>
     <div class="big"><b>${num(m.v)}</b>${m.max ? `<small>${t("outOf")} ${m.max}</small>` : ""}${d != null && Math.abs(d) >= 1 ? `<span class="delta ${d > 0 ? "up" : "down"}" title="${t("vsPrev")}">${d > 0 ? "&#9650;" : "&#9660;"} ${num(Math.abs(d), 0)}</span>` : ""}</div>
     ${pct != null ? `<div class="bar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i data-w="${Math.min(100, pct).toFixed(1)}"></i></div>` : ""}
     ${spark(s.key)}

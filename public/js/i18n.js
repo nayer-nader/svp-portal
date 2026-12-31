@@ -53,6 +53,7 @@ export const dict = {
     reportCard: "Report card", printCards: "Print class report cards", backBtn: "Back", printNow: "Print / Save as PDF", cardsCount: "{n} report card(s)",
     skipped: "{n} student(s) have no marks for this report and were skipped", kind_months: "Monthly tests", kind_term1: "Term 1", kind_term2: "Term 2 (final result)",
     howToPdf: "In the print window choose destination \"Save as PDF\", paper A4, margins None. Every student gets one page.",
+    feat1: "Live marks", feat2: "Official report cards", feat3: "Smart insights",
     f_score: "Mark", f_act: "Activities", f_finalExam: "Final exam", f_total: "Total", f_evaluation: "Evaluation",
     f_term1: "Term 1", f_term2: "Term 2", f_semester1: "Semester 1", f_semester2: "Semester 2",
     f_term2_act: "Activities", f_term2_finalExam: "Final exam", f_term2_total: "Term 2 total", f_score_year: "Year score",
@@ -116,6 +117,7 @@ export const dict = {
     reportCard: "Bulletin", printCards: "Imprimer les bulletins de la classe", backBtn: "Retour", printNow: "Imprimer / Enregistrer en PDF", cardsCount: "{n} bulletin(s)",
     skipped: "{n} élève(s) sans notes pour ce bulletin ont été ignoré(s)", kind_months: "Contrôles mensuels", kind_term1: "Semestre 1", kind_term2: "Semestre 2 (résultat final)",
     howToPdf: "Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF », papier A4, marges Aucune. Chaque élève a sa page.",
+    feat1: "Notes en direct", feat2: "Bulletins officiels", feat3: "Analyses intelligentes",
     f_score: "Note", f_act: "Activités", f_finalExam: "Examen final", f_total: "Total", f_evaluation: "Appréciation",
     f_term1: "Semestre 1", f_term2: "Semestre 2", f_semester1: "Semestre 1", f_semester2: "Semestre 2",
     f_term2_act: "Activités", f_term2_finalExam: "Examen final", f_term2_total: "Total semestre 2", f_score_year: "Note annuelle",
@@ -180,6 +182,7 @@ export const dict = {
     reportCard: "شهادة الدرجات", printCards: "طباعة شهادات الفصل", backBtn: "رجوع", printNow: "طباعة / حفظ PDF", cardsCount: "{n} شهادة",
     skipped: "{n} طالب بلا درجات في هذا التقرير وتم تجاوزهم", kind_months: "اختبارات الشهور", kind_term1: "الفصل الأول", kind_term2: "الفصل الثاني (النتيجة النهائية)",
     howToPdf: "في نافذة الطباعة اختر الوجهة \"حفظ كـ PDF\" والورق A4 والهوامش بلا. كل طالب في صفحة مستقلة.",
+    feat1: "درجات مباشرة", feat2: "شهادات رسمية", feat3: "ملاحظات ذكية",
     f_score: "الدرجة", f_act: "الأنشطة", f_finalExam: "الامتحان النهائي", f_total: "المجموع", f_evaluation: "التقدير",
     f_term1: "الفصل الأول", f_term2: "الفصل الثاني", f_semester1: "الفصل 1", f_semester2: "الفصل 2",
     f_term2_act: "الأنشطة", f_term2_finalExam: "الامتحان النهائي", f_term2_total: "مجموع الفصل الثاني", f_score_year: "درجة العام",
@@ -237,7 +240,7 @@ export function mountLangSwitch(el, onChange) {
 /* ---- theme ---- */
 export function initTheme() {
   const saved = localStorage.getItem(THEME);
-  document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  document.documentElement.dataset.theme = saved || "dark";
 }
 export function toggleTheme() {
   const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark";

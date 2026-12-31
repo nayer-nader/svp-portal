@@ -313,3 +313,55 @@ a.btn { text-decoration: none; color: inherit; }
 .langsw button { border: 0; background: none; min-width: 2.3rem; padding: .38rem .6rem; border-radius: 99px; font-size: .8rem; font-weight: 800; color: var(--muted); transition: all .25s var(--ease); }
 .langsw button:hover { color: var(--text); }
 .langsw button[aria-pressed="true"] { background: linear-gradient(135deg, var(--crimson), var(--crimson-d)); color: #fff; box-shadow: 0 4px 12px rgba(200, 65, 79, .35); }
+
+/* =========================================================================
+   v4.0 visual upgrade - depth, motion, icons
+   ========================================================================= */
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.ambient::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--text) 16%, transparent) 1px, transparent 1.2px); background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 75%); mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 75%); opacity: .5; }
+.card { box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, var(--shadow); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .3s; }
+:root[data-theme="light"] .card { box-shadow: 0 1px 0 #fff inset, 0 10px 34px rgba(30, 40, 110, .09); }
+
+/* login: living border on the card + feature chips */
+.signin { position: relative; }
+.signin::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--a), transparent 0 55%, var(--crimson) 72%, var(--indigo) 88%, transparent 100%); animation: spinA 7s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+@keyframes spinA { to { --a: 360deg; } }
+.feats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.3rem; opacity: 0; animation: rise .9s var(--ease) 4.9s forwards; }
+.feats span { font-size: .8rem; font-weight: 700; padding: .4rem .9rem; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); backdrop-filter: blur(10px); }
+.feats span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-inline-end: .5rem; background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
+.feats span:nth-child(2)::before { background: var(--indigo); box-shadow: 0 0 10px var(--indigo); } .feats span:nth-child(3)::before { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+.skip-intro .feats { animation-duration: .01s !important; animation-delay: 0s !important; }
+@media (max-width: 900px) { .feats { justify-content: center; } }
+
+/* dashboard: richer hero, entrance choreography */
+.hero { background-image: linear-gradient(135deg, color-mix(in srgb, var(--navy) 22%, transparent), color-mix(in srgb, var(--crimson) 10%, transparent) 70%); }
+.hero::before { content: ""; position: absolute; inset-inline-end: -70px; bottom: -110px; width: 360px; height: 360px; border-radius: 50%; pointer-events: none;
+  background: repeating-radial-gradient(circle, transparent 0 24px, color-mix(in srgb, var(--indigo) 18%, transparent) 24px 25px); }
+.hero > * { position: relative; z-index: 1; }
+.hero, .tabs, .stats .stat, .sec-h { animation: swap .8s var(--ease) both; }
+.tabs { animation-delay: .08s; } .stats .stat:nth-child(1) { animation-delay: .14s; } .stats .stat:nth-child(2) { animation-delay: .2s; } .stats .stat:nth-child(3) { animation-delay: .26s; } .stats .stat:nth-child(4) { animation-delay: .32s; }
+.ring .fg { stroke-width: 12; filter: drop-shadow(0 0 9px rgba(200, 65, 79, .5)); } .ring .tr { stroke-width: 12; }
+.stat { padding-inline-end: 3.2rem; } .stat:hover { transform: translateY(-3px); }
+.stic { position: absolute; top: 1rem; inset-inline-end: 1rem; width: 24px; height: 24px; fill: none; stroke: var(--indigo); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+.status .seal { box-shadow: 0 6px 18px rgba(200, 65, 79, .5), inset 0 -3px 6px rgba(0, 0, 0, .25), 0 0 0 5px rgba(200, 65, 79, .12); }
+
+/* subject cards: icon badge + deeper hover */
+.subj .tl { display: flex; align-items: center; gap: .7rem; min-width: 0; }
+.sico { flex: none; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 17%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, transparent); }
+.sico b { font-family: var(--font-display); font-size: 1.12rem; line-height: 1; } .sico svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.subj:hover { box-shadow: 0 18px 44px color-mix(in srgb, var(--c) 22%, transparent), 0 1px 0 rgba(255, 255, 255, .06) inset; }
+.sec-h h2 { position: relative; padding-inline-start: .9rem; } .sec-h h2::before { content: ""; position: absolute; inset-inline-start: 0; top: .25em; bottom: .25em; width: 4px; border-radius: 4px; background: linear-gradient(var(--crimson), var(--indigo)); }
+
+/* buttons + topbar */
+.btn.primary { background-size: 160% 100%; transition: background-position .5s var(--ease), box-shadow .3s, transform .2s var(--ease); } .btn.primary:hover { background-position: 100% 0; }
+.topbar { background: color-mix(in srgb, var(--bg) 62%, transparent); } .topbar .logo { box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.tab[aria-selected="true"] { box-shadow: 0 8px 22px rgba(200, 65, 79, .45); }
+.tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--text) 3%, transparent); }
+::selection { background: color-mix(in srgb, var(--crimson) 45%, transparent); color: #fff; }
+.grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.subj .top { min-height: 42px; align-items: center; }
+.subj h3 { font-size: 1rem; }
+.subj .big { margin-top: 1rem; }

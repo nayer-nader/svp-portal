@@ -50,6 +50,13 @@ NOT DONE / not testable by me: a real run against live Firebase (no network in s
 * v3.1: GitHub Pages ready: relative paths (sw.js, manifest, 404), `.nojekyll`, `.github/workflows/pages.yml` (publishes public/ only) + `ci.yml` (tests + stamp check), stronger `.gitignore`, `deploy-rules.bat`, `docs/GITHUB.md`.
   Verified under a /svp-portal/ sub-path (sign-in, SW scope, manifest, report). Firebase Hosting + deploy.bat still work as an alternative.
 
+* v3.2: root `index.html` (redirect to public/index.html) + root `.nojekyll` so GitHub Pages in "Deploy from a branch" mode opens the app instead of README.
+  User's live address: https://nayer-nader.github.io/svp-portal (add nayer-nader.github.io to Firebase Authorized domains).
+
+* v4.0: visual upgrade (CSS appended in style.css under "v4.0"): dark theme is now the default, dotted ambient grid, animated gradient border on the login card + feature chips (feat1-3 in all 3 languages),
+  hero with concentric rings, subject icon badges (pi / Aa / Arabic letter / SVG icons in dashboard.js `subjIcon`), stat-card icons, staggered entrance animations, wider subject cards (minmax 290px). No logic changed.
+  NOTE: the sandbox working folder was reset once; the project was restored from the delivered zip. The user's service-account key was uploaded to chat again - remind them to delete that key in Firebase Console.
+
 ## Open items for the next chat
 1. Ask user for real max marks per subject/period -> update `MAX` in config.js.
 2. Fix `Primary(1)` usernames starting with `3` in the Excel (see README).

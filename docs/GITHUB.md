@@ -32,6 +32,14 @@ Repository on github.com -> **Settings > Pages** -> *Build and deployment* -> So
 Open the **Actions** tab: "Publish website to GitHub Pages" runs by itself (about 1 minute).
 When it is green, your site is at **https://YOUR-USERNAME.github.io/svp-portal/**.
 
+### If your address shows the README instead of the website
+That means *Settings > Pages* is on **"Deploy from a branch"** (it publishes the whole repository). Two ways to fix it - pick one:
+* **A. Branch mode (works with the files already in the repo):** the root `index.html` redirects visitors to `public/index.html`, so
+  `https://YOUR-USERNAME.github.io/svp-portal/` opens the sign-in page, and `https://YOUR-USERNAME.github.io/svp-portal/public/index.html` works too.
+  Commit and push `index.html` and `.nojekyll` (they are in the project root), wait 1-2 minutes, refresh with Ctrl+F5.
+* **B. Actions mode (cleaner, recommended):** Settings > Pages > Source = **GitHub Actions**. Then only `public/` is published and the address is just
+  `https://YOUR-USERNAME.github.io/svp-portal/` (no `/public/` in it).
+
 ## 3. Allow the new address in Firebase (important)
 * Firebase Console -> Authentication -> **Settings > Authorized domains** -> *Add domain* -> `YOUR-USERNAME.github.io`.
 * Recommended: Google Cloud Console -> APIs & Services -> Credentials -> your *Browser key* -> **Website restrictions** -> add

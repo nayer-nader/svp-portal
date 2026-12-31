@@ -8,3 +8,4 @@ data/*.xlsx
 .env
 .DS_Store
 Thumbs.db
+templates/*.xlsx
