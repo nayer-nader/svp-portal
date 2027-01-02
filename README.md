@@ -92,7 +92,17 @@ add `YOUR-USERNAME.github.io` to Firebase > Authentication > Authorized domains,
   They are stored on the student and printed on the certificate automatically (a teacher comment gets its own box).
 * Certificates adapt to the content: three automatic fit levels keep every student on exactly one A4 page.
 
-## Smart Chart (v2.0)
+## Uploading results from the website (v5.0) - no command line
+1. Sign in as staff (the account made once with `admin-tools.bat`), press **Upload results (Excel)**.
+2. Drop the school Excel files (all grades together is fine), read the check, press **Publish to the website**.
+3. New students get the password written in Excel; existing students keep the password they chose.
+Requires the updated `firestore.rules` to be published (Console > Firestore > Rules). Guide in English and Arabic: `docs/UPLOAD.md`.
+The old `import-data.bat` still works and reads the same Excel files with the same code.
+
+## Student page (v5.0)
+Pick a month or term (in school-year order) -> the certificate opens like the paper one. Icon buttons open **Result analysis** (simple explanations) and **Progress over the year** (one bar chart).
+
+## Smart Chart (v2.0, replaced in v5.0 by the simple bar chart)
 One interactive graph replaces the old trend line, radar and heat-map: smooth lines for every subject plus a bold average line.
 Hover (or use the arrow keys) to see a tooltip with every subject and its change; **click a period to switch the whole dashboard**;
 tap a subject chip to hide/show it; hover a chip to highlight its line; the radar "snapshot" next to it follows the selected period.

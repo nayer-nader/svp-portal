@@ -365,3 +365,66 @@ a.btn { text-decoration: none; color: inherit; }
 .subj .top { min-height: 42px; align-items: center; }
 .subj h3 { font-size: 1rem; }
 .subj .big { margin-top: 1rem; }
+
+/* ===== v5.0 - simple parent-friendly student page (Nayer Nader was coding here) ===== */
+.pick { font-size: 1.05rem; margin: 1.4rem 0 .6rem; color: var(--muted); font-weight: 700; }
+.tabs.big { width: 100%; display: grid; grid-template-columns: repeat(6, 1fr); gap: .45rem; padding: .45rem; border-radius: 1.3rem; overflow: visible; margin: 0 0 1rem; }
+.tabs.big .tab { display: flex; flex-direction: column; align-items: center; gap: .3rem; padding: .7rem .3rem; border-radius: 1rem; font-size: .88rem; line-height: 1.15; text-align: center; white-space: normal; border: 1px solid var(--line); background: var(--surface); }
+.tabs.big .tab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tabs.big .tab.term { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+.tabs.big .tab:disabled { opacity: .38; cursor: not-allowed; }
+.tabs.big .tab[aria-selected="true"] svg { stroke: #fff; }
+.views { display: flex; gap: .5rem; flex-wrap: wrap; margin: .2rem 0 1.2rem; }
+.vbtn { flex: 1 1 10rem; display: flex; align-items: center; justify-content: center; gap: .55rem; padding: .85rem 1rem; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 800; font-size: .98rem; cursor: pointer; transition: transform .2s, background .2s, border-color .2s; }
+.vbtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.vbtn:hover { transform: translateY(-2px); }
+.vbtn[aria-selected="true"] { background: linear-gradient(135deg, var(--navy), var(--indigo)); border-color: transparent; color: #fff; box-shadow: 0 8px 24px rgba(79, 93, 230, .4); }
+.cardbar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.cardbar .hint { margin: 0; color: var(--muted); font-size: .95rem; flex: 1 1 14rem; }
+.cardbar .acts { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.cardbar select { padding: .6rem 1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-solid); color: var(--text); font-weight: 700; }
+.cardbar .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; margin-inline-end: .4rem; vertical-align: -3px; }
+.cardwrap { display: flex; justify-content: center; padding: 0 0 2rem; }
+.cardwrap .sheet { margin: 0; }
+.prog .psel { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; margin: .2rem 0 1.4rem; }
+.prog .psel label { color: var(--muted); font-weight: 700; }
+.prog select { padding: .6rem 1rem; border-radius: 99px; border: 1px solid var(--line); background: var(--surface-solid); color: var(--text); font-weight: 700; max-width: 100%; }
+.pchart { position: relative; display: flex; gap: .6rem; align-items: stretch; height: 280px; margin: 2.6rem .4rem 0; border-bottom: 2px solid var(--line); }
+.pcol { flex: 1; position: relative; min-width: 0; background: none; border: 0; color: var(--text); cursor: pointer; padding: 0; font: inherit; display: flex; justify-content: center; }
+.pcol em { position: absolute; left: 0; right: 0; bottom: calc(var(--h) * 1% + 6px); text-align: center; font-style: normal; font-weight: 800; font-size: 1rem; transition: bottom 1s var(--ease); }
+.pcol .pt { width: min(68px, 78%); height: 100%; display: flex; align-items: flex-end; position: relative; z-index: 1; }
+.pcol .pt i { display: block; width: 100%; height: calc(var(--h) * 1%); border-radius: 10px 10px 0 0; background: var(--c); transition: height 1s var(--ease); min-height: 3px; }
+.pcol b { position: absolute; top: calc(100% + .5rem); font-size: .8rem; color: var(--muted); font-weight: 700; text-align: center; width: 100%; }
+.pcol.on b { color: var(--text); } .pcol.on .pt i { outline: 3px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 2px; }
+.pcol:hover .pt i { filter: brightness(1.15); }
+.plegend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin: 3.4rem 0 0; font-size: .82rem; color: var(--muted); } .plegend span { display: inline-flex; align-items: center; gap: .4rem; } .plegend i { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; }
+.pline { position: absolute; inset-inline: 0; border-top: 2px dashed color-mix(in srgb, var(--gold) 70%, transparent); z-index: 0; pointer-events: none; }
+.pline span { position: absolute; inset-inline-end: 0; top: -1.3rem; font-size: .72rem; color: var(--gold); font-weight: 700; }
+.prog .trend { margin: 1rem 0 0; padding: .9rem 1.1rem; border-radius: 1rem; background: var(--track); font-weight: 700; }
+@media (max-width: 720px) {
+  .tabs.big { grid-template-columns: repeat(3, 1fr); }
+  .pchart { height: 240px; gap: .3rem; } .pcol em { font-size: .82rem; } .pcol b { font-size: .68rem; }
+}
+@media print {
+  body:not(.rp) .topbar, body:not(.rp) .ambient, body:not(.rp) .hero, body:not(.rp) .pick, body:not(.rp) .tabs, body:not(.rp) .views, body:not(.rp) .cardbar, body:not(.rp) .foot, body:not(.rp) .toast { display: none !important; }
+  body:not(.rp) #view:not(:has(.cardwrap)) { display: none !important; }
+  body:not(.rp) main.wrap { padding: 0 !important; max-width: none !important; } body:not(.rp) .cardwrap { padding: 0; }
+  body:not(.rp) { background: #fff !important; } body:not(.rp) .sheet { zoom: 1 !important; box-shadow: none; }
+}
+
+/* ===== v5.0 upload page (Nayer Nader was coding here) ===== */
+.up-hero { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: space-between; }
+.steps { display: flex; gap: .6rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.steps li { display: flex; align-items: center; gap: .5rem; padding: .5rem .9rem; border-radius: 99px; background: var(--track); color: var(--muted); font-weight: 700; font-size: .9rem; }
+.steps li b { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--line); }
+.steps li.on { color: var(--text); background: color-mix(in srgb, var(--indigo) 25%, transparent); } .steps li.on b { background: var(--indigo); color: #fff; }
+.drop { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin: 1.2rem 0; padding: 2.4rem 1rem; text-align: center; border: 2px dashed color-mix(in srgb, var(--indigo) 60%, var(--line)); border-radius: 1.4rem; background: var(--surface); cursor: pointer; transition: transform .2s, background .2s, border-color .2s; }
+.drop:hover, .drop.over, .drop:focus-visible { background: color-mix(in srgb, var(--indigo) 14%, var(--surface)); transform: translateY(-2px); border-color: var(--indigo); outline: none; }
+.drop svg { width: 46px; height: 46px; fill: none; stroke: var(--indigo); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .drop b { font-size: 1.15rem; } .drop small { color: var(--muted); }
+.flist { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.flist li { display: flex; gap: .8rem; align-items: center; padding: .6rem .9rem; border-radius: .9rem; background: var(--track); } .flist li b { flex: 1; word-break: break-all; } .flist li span { color: var(--muted); font-size: .9rem; } .flist li.bad span { color: var(--bad); }
+.nl { margin: .5rem 0 0; padding-inline-start: 1.2rem; font-size: .88rem; } .warn { margin-top: 1rem; } .warn summary { cursor: pointer; font-weight: 700; color: var(--gold); } .muted { color: var(--muted); }
+.btn.big { padding: .9rem 2rem; font-size: 1.05rem; margin-top: .6rem; }
+.pbar { position: relative; height: 1.6rem; border-radius: 99px; background: var(--track); overflow: hidden; margin: 1rem 0; } .pbar[hidden] { display: none; } .pbar i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--navy), var(--indigo)); transition: width .3s; } .pbar span { position: relative; display: block; text-align: center; font-size: .82rem; font-weight: 700; line-height: 1.6rem; }
+.done { margin-top: 1rem; padding: 1.1rem; border-radius: 1rem; background: color-mix(in srgb, var(--ok) 14%, transparent); } .done.part { background: color-mix(in srgb, var(--gold) 14%, transparent); }
+.toast:not(.show) { opacity: 0; visibility: hidden; pointer-events: none; }

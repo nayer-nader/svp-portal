@@ -4,7 +4,8 @@
    Pure functions: they take a student document and return numbers - easy to test. */
 import { MAX } from "./config.js";
 
-export const ORDER = ["month1", "month2", "month3", "month4", "term1", "term2"];
+/* Chronological order of the school year: two months, Term 1, two months, Term 2. */
+export const ORDER = ["month1", "month2", "term1", "month3", "month4", "term2"];
 
 /** Headline number of a subject for a period, its maximum (if known) and which field it came from. */
 export function mainOf(st, pk, s) {
@@ -26,3 +27,6 @@ export function avgOf(st, pk) {
 export const periodsOf = (st) => ORDER.filter((k) => st.periods?.[k]);
 export const latestOf = (st) => { const p = periodsOf(st); return p.length ? p[p.length - 1] : null; };
 export const statusOf = (st, pk) => Object.values(st.periods?.[pk]?.extras || {})[0] ?? null;
+
+/** The exam that came just before `pk` among the ones this student has (used for "up / down" comparisons). */
+export const prevOf = (st, pk) => { const ps = periodsOf(st), i = ps.indexOf(pk); return i > 0 ? ps[i - 1] : null; };

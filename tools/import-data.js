@@ -48,35 +48,17 @@ async function pool(items, size, fn) {
   const files = fs.readdirSync(DATA_DIR).filter((f) => /\.xlsx$/i.test(f) && !f.startsWith('~$'));
   if (!files.length) { console.error(c.r('No .xlsx files in ' + DATA_DIR)); process.exit(1); }
 
-  // ---------- 1. parse ----------
-  const students = new Map(); let info = {}; const warnings = [];
+  // ---------- 1 + 2. parse, merge and validate (shared code: public/js/xlsx-parse.js, same as the browser upload page) ----------
+  const { loadCore } = require('./lib/parseWorkbook');
+  const core = await loadCore();
+  const results = [];
   for (const f of files) {
     process.stdout.write(`Reading ${f} ... `);
     const r = await parseWorkbook(path.join(DATA_DIR, f));
     console.log(c.g(`${r.students.size} students`));
-    warnings.push(...r.warnings);
-    if (Object.keys(r.info).length) info = r.info;
-    for (const [u, rec] of r.students) {
-      if (students.has(u)) {
-        const prev = students.get(u);
-        if (prev.stage !== rec.stage || prev.grade !== rec.grade) { warnings.push(`DUPLICATE username "${u}" in different grades/files - second one skipped`); continue; }
-        Object.assign(prev.periods, rec.periods);
-      } else students.set(u, rec);
-    }
+    results.push(r);
   }
-
-  // ---------- 2. validate ----------
-  const errors = [];
-  const emails = new Map();
-  for (const s of students.values()) {
-    if (!s.password || s.password.length < 6) errors.push(`${s.username}: password missing or shorter than 6 characters (Firebase minimum)`);
-    if (!/^[A-Za-z0-9._-]+$/.test(s.username)) errors.push(`${s.username}: username may only contain letters, digits, dot, dash, underscore`);
-    if (!Object.keys(s.periods).length) errors.push(`${s.username}: no marks found`);
-    const em = emailFor(s.username);
-    if (emails.has(em)) errors.push(`${s.username}: collides with ${emails.get(em)} (usernames are case-insensitive)`);
-    emails.set(em, s.username);
-  }
-  const bad = new Set(errors.map((e) => e.split(':')[0]));
+  const { students, info, warnings, errors, good } = core.mergeAndValidate(results, emailFor);
 
   const by = {};
   for (const s of students.values()) { const k = `${s.stage} ${s.grade}`; by[k] = (by[k] || 0) + 1; }
@@ -85,8 +67,6 @@ async function pool(items, size, fn) {
   console.log(`  ${'TOTAL'.padEnd(16)} ${students.size} students`);
   if (warnings.length) { console.log('\n' + c.y(`Warnings (${warnings.length})`)); [...new Set(warnings)].forEach((w) => console.log('  ! ' + w)); }
   if (errors.length) { console.log('\n' + c.r(`Errors (${errors.length}) - these students will be skipped`)); errors.forEach((e) => console.log('  x ' + e)); }
-
-  const good = [...students.values()].filter((s) => !bad.has(s.username));
 
   if (DRY) {
     const outDir = path.join(__dirname, 'output'); fs.mkdirSync(outDir, { recursive: true });

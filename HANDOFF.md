@@ -57,6 +57,18 @@ NOT DONE / not testable by me: a real run against live Firebase (no network in s
   hero with concentric rings, subject icon badges (pi / Aa / Arabic letter / SVG icons in dashboard.js `subjIcon`), stat-card icons, staggered entrance animations, wider subject cards (minmax 290px). No logic changed.
   NOTE: the sandbox working folder was reset once; the project was restored from the delivered zip. The user's service-account key was uploaded to chat again - remind them to delete that key in Firebase Console.
 
+* v5.0 (parent-friendly redesign, requested by the owner in Arabic): student page now opens on the CERTIFICATE (the paper report card, built by the new shared module `js/certificate.js`),
+  periods are CHRONOLOGICAL everywhere (`ORDER` in marks.js: month1, month2, term1, month3, month4, term2; six big buttons, missing ones greyed out), each period has its own single-period card
+  (`kind=month1..4|term1|term2`, plus `months` = all monthly tests). Three pages with icon+text buttons: Report card | Result analysis (plain-language insights, stats, subject cards) | Progress over the year
+  (ONE simple bar chart: bars = average or a chosen subject, pass line at 50%, colour legend, tap a bar to open that exam's card). Old Smart Chart/radar/sparklines removed on purpose (too complex for parents).
+  Card has a card-language select + "Print / Save PDF" (opens report.html?kind=..). Card auto-zooms to phone width.
+  NEW: staff UPLOAD PAGE `upload.html` (+ `js/upload.js`, `js/uploader.js`): drag the Excel files -> check -> Publish, straight from the browser (no .bat / Node). Excel is parsed in the browser by
+  `public/js/xlsx-parse.js`, the SAME code the CLI uses (`tools/lib/parseWorkbook.js` is now a thin Node wrapper; `mergeAndValidate()` is shared). New accounts are created through a SECOND Firebase app instance so the staff
+  member stays signed in; existing students keep their password; `usernames/{u}` gives the uid. `firestore.rules` CHANGED: staff (admin claim) may now write students/usernames/meta -> the owner MUST re-publish the rules.
+  Google limits sign-ups per hour per IP: the page stops cleanly and says "wait an hour and upload again" (already-done students are kept). 10 tests pass; mocked-Firebase browser tests for card/analysis/progress/mobile/upload/admin/bulk print all OK.
+  The first staff account still needs `admin-tools.bat` option 1 ONCE (custom claims need the Admin SDK); after that everything is done from the website.
+  Also fixed: empty toast pill peeking at the bottom edge. Not verified: never run against the live Firebase project.
+
 ## Open items for the next chat
 1. Ask user for real max marks per subject/period -> update `MAX` in config.js.
 2. Fix `Primary(1)` usernames starting with `3` in the Excel (see README).

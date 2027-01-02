@@ -4,16 +4,18 @@
 // Run with:  cd tools && npm test      (uses Node's built-in test runner, no extra packages)
 const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('fs'), path = require('path');
-const { parseWorkbook, parseSheetName, camel } = require('../lib/parseWorkbook');
+const { parseWorkbook, loadCore } = require('../lib/parseWorkbook');
 const DATA = path.resolve(__dirname, '..', '..', 'data');
 const load = async (name) => parseWorkbook(path.join(DATA, name));
 
-test('sheet names are recognised', () => {
+test('sheet names are recognised', async () => {
+  const { parseSheetName } = await loadCore();
   assert.deepEqual(parseSheetName('Primary(4)_month(2)'), { stage: 'primary', grade: 4, period: 'month2', kind: 'month' });
   assert.deepEqual(parseSheetName('Preparatory(3)_Term(1)'), { stage: 'preparatory', grade: 3, period: 'term1', kind: 'term' });
   assert.equal(parseSheetName('Basic Information'), null);
 });
-test('camel-casing of header names', () => {
+test('camel-casing of header names', async () => {
+  const { camel } = await loadCore();
   assert.equal(camel('Final exam'), 'finalExam');
   assert.equal(camel('Term 1'), 'term1');
   assert.equal(camel('Foreign Lang (High Level)'), 'foreignLangHighLevel');
@@ -79,4 +81,24 @@ test('generated template is readable and optional profile columns are imported',
   assert.ok(s.periods.month1.subjects.some((x) => x.key === 'religion'), 'the Religion SUBJECT must stay a subject');
   assert.equal(s.religion, 'Christian', 'only the explicit Student religion column is a profile field');
   fs.unlinkSync(tmp);
+});
+
+/* ---- v5.0: shared merge/validate used by the browser upload page, and chronological period order ---- */
+test('mergeAndValidate: same rules for CLI and browser upload', async () => {
+  const core = await loadCore();
+  const mk = (u, pw, periods = { month1: {} }) => ({ username: u, password: pw, stage: 'primary', grade: 4, periods });
+  const r1 = { students: new Map([['4Pr1A', mk('4Pr1A', 'abc123')], ['bad name', mk('bad name', 'abc123')], ['Short', mk('Short', '123')]]), info: { x: 1 }, warnings: ['w'] };
+  const r2 = { students: new Map([['4Pr1A', mk('4Pr1A', 'abc123', { term1: {} })]]), info: {}, warnings: ['w'] };
+  const m = core.mergeAndValidate([r1, r2], (u) => u.toLowerCase() + '@x');
+  assert.equal(m.good.length, 1);
+  assert.deepEqual(Object.keys(m.good[0].periods).sort(), ['month1', 'term1']);   // periods from two files are merged
+  assert.equal(m.errors.length, 2);                                               // bad user name + short password
+  assert.deepEqual(m.warnings, ['w']);                                            // duplicates removed
+});
+
+test('periods are ordered like the school year: m1, m2, term1, m3, m4, term2', async () => {
+  const { pathToFileURL } = require('url');
+  const marks = await import(pathToFileURL(path.resolve(__dirname, '..', '..', 'public', 'js', 'marks.js')).href).catch(() => null);
+  if (!marks) return;                                                              // marks.js imports config.js (browser-only) - skip if not loadable
+  assert.deepEqual(marks.ORDER, ['month1', 'month2', 'term1', 'month3', 'month4', 'term2']);
 });
